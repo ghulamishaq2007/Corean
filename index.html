@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>A Little Something For You ✨</title>
+  <title>A Tiny Surprise For Someone Special ✨</title>
   
-  <!-- Google Fonts for High-End Typography -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       CSS RESET & VARIABLES
+       CSS RESET & VARIABLES - SOPHISTICATED DARK ROMANTIC THEME
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -22,20 +22,28 @@
 
     :root {
       --bg-dark: #0a0a0e;
+      --bg-card: rgba(22, 22, 30, 0.75);
+      --bg-card-border: rgba(229, 193, 205, 0.18);
+      
       --text-cream: #fdf5e6;
       --text-muted: rgba(253, 245, 230, 0.7);
+      --text-dim: rgba(253, 245, 230, 0.5);
+
       --rose-accent: #e5c1cd;
-      --rose-hover: #ffffff;
-      --rose-soft: rgba(229, 193, 205, 0.2);
+      --rose-light: #f5d5de;
+      --rose-soft: rgba(229, 193, 205, 0.15);
       --rose-glow: rgba(229, 193, 205, 0.35);
-      
+
+      --red-deep: #2a1015;
+      --red-vibrant: #c81e3a;
+      --red-glow: rgba(200, 30, 58, 0.4);
+
+      --gold-accent: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.2);
+
       --font-display: 'Playfair Display', Georgia, serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --glass-bg: rgba(255, 255, 255, 0.04);
-      --glass-border: rgba(255, 255, 255, 0.08);
-      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -49,19 +57,60 @@
       color: var(--text-cream);
       font-family: var(--font-sans);
       overflow-x: hidden;
+      min-height: 100%;
     }
 
     body {
       overflow-x: hidden;
       position: relative;
       line-height: 1.6;
-      background: #0a0a0e;
+      background: var(--bg-dark);
       color: var(--text-cream);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.8s ease;
     }
 
-    /* Ambient Background Canvas */
-    #ambient-canvas {
+    /* Ambient Background Glows */
+    .ambient-glows {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb-1 {
+      position: absolute;
+      top: -15%;
+      right: -10%;
+      width: 650px;
+      height: 650px;
+      background: #2a1015;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.4;
+      transition: all 1s ease;
+    }
+
+    .glow-orb-2 {
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 550px;
+      height: 550px;
+      background: #1a1a2e;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.3;
+      transition: all 1s ease;
+    }
+
+    /* Particles & Confetti Canvas */
+    #ambient-canvas, #effects-canvas {
       position: fixed;
       top: 0;
       left: 0;
@@ -69,175 +118,26 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.85;
     }
 
-    /* ==========================================================================
-       TYPOGRAPHY
-       ========================================================================== */
-    h1, h2, h3 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--rose-accent);
-      letter-spacing: -0.01em;
+    #effects-canvas {
+      z-index: 100;
     }
 
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 4.5vw, 3rem);
-    }
-
-    .subheading {
-      font-family: var(--font-serif);
-      font-size: clamp(1.2rem, 2.8vw, 1.6rem);
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.5;
-    }
-
-    p {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: rgba(253, 245, 230, 0.85);
-    }
-
-    /* ==========================================================================
-       BUTTONS & INTERACTION
-       ========================================================================== */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.625rem;
-      padding: 0.95rem 2.2rem;
-      min-height: 52px;
-      border-radius: 9999px;
-      background: #e5c1cd;
-      color: #0a0a0e;
-      font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(229, 193, 205, 0.25);
-      transition: all 0.4s var(--ease-out-expo);
-      text-decoration: none;
-      position: relative;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .btn-primary:hover {
-      background: #ffffff;
-      color: #0a0a0e;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3);
-    }
-
-    .btn-primary:hover::before {
-      opacity: 1;
-    }
-
-    .btn-primary:active {
-      transform: translateY(-1px) scale(0.99);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.8rem;
-      min-height: 48px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--text-cream);
-      font-family: var(--font-sans);
-      font-weight: 500;
-      font-size: 0.95rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      border-color: rgba(229, 193, 205, 0.3);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(229, 193, 205, 0.15);
-    }
-
-    /* ==========================================================================
-       CONTAINERS & LAYOUT
-       ========================================================================== */
-    .section {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 5rem 1.5rem;
-      text-align: center;
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    /* Glassmorphism Card Component */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      padding: 3rem 2.2rem;
-      box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255,255,255,0.08);
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      max-width: 640px;
-      transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s ease, border-color 0.5s ease;
-    }
-
-    .glass-card:hover {
-      border-color: rgba(229, 193, 205, 0.25);
-      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255,255,255,0.12);
-    }
-
-    /* Floating Navigation Pill */
+    /* Floating Navigation Header */
     .nav-header {
       position: fixed;
-      top: 1.5rem;
+      top: 1.25rem;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 100;
-      background: rgba(16, 16, 22, 0.75);
+      z-index: 90;
+      background: rgba(16, 16, 22, 0.82);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.5rem 1.25rem;
+      padding: 0.45rem 1.2rem;
       border-radius: 9999px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       gap: 1.2rem;
@@ -273,36 +173,218 @@
     }
 
     /* ==========================================================================
-       HERO SECTION (SECTION 1)
+       TYPOGRAPHY
        ========================================================================== */
-    #hero {
-      min-height: 100vh;
-      padding-top: 7rem;
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--rose-accent);
+      letter-spacing: -0.01em;
     }
 
-    .hero-content {
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 4.2vw, 2.6rem);
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .subheading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.8vw, 1.5rem);
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: clamp(0.98rem, 2vw, 1.12rem);
+      color: rgba(253, 245, 230, 0.85);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding: 0.95rem 2.2rem;
+      min-height: 52px;
+      border-radius: 9999px;
+      background: #e5c1cd;
+      color: #0a0a0e;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(229, 193, 205, 0.25);
+      transition: all 0.4s var(--ease-out-expo);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #ffffff;
+      color: #0a0a0e;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+      background: rgba(229, 193, 205, 0.3);
+      color: rgba(253, 245, 230, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      min-height: 48px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-color: rgba(229, 193, 205, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(229, 193, 205, 0.15);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-outline-danger {
+      background: rgba(200, 30, 58, 0.12);
+      border: 1px solid rgba(200, 30, 58, 0.3);
+      color: #f5d5de;
+    }
+
+    .btn-outline-danger:hover {
+      background: rgba(200, 30, 58, 0.25);
+      border-color: rgba(200, 30, 58, 0.5);
+      color: #ffffff;
+      box-shadow: 0 8px 25px rgba(200, 30, 58, 0.25);
+    }
+
+    /* ==========================================================================
+       CONTAINERS & SCREEN VIEWS
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 5rem 1.25rem 3rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2rem;
-      max-width: 680px;
+      justify-content: center;
+      min-height: 100vh;
     }
 
-    /* Classy Animated CSS Heart */
-    .heart-wrapper {
+    .screen {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+    }
+
+    .screen.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Glass Card Wrapper */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 28px;
+      padding: 2.6rem 1.8rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      width: 100%;
       position: relative;
-      width: 100px;
-      height: 100px;
-      margin: 1rem 0;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       SCREEN 1 — HERO / OPENING
+       ========================================================================== */
+    .hero-heart-container {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      margin: 1.8rem 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
-    .heart-aura {
+    .hero-heart-aura {
       position: absolute;
-      width: 90px;
-      height: 90px;
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(229, 193, 205, 0.35) 0%, rgba(10, 10, 14, 0) 70%);
       animation: pulseAura 3s ease-in-out infinite alternate;
@@ -310,22 +392,21 @@
 
     .css-heart {
       position: relative;
-      width: 44px;
-      height: 40px;
+      width: 46px;
+      height: 42px;
       animation: pulseHeart 2.5s var(--ease-spring) infinite;
-      cursor: pointer;
     }
 
     .css-heart::before,
     .css-heart::after {
       content: "";
       position: absolute;
-      left: 22px;
+      left: 23px;
       top: 0;
-      width: 22px;
-      height: 36px;
+      width: 23px;
+      height: 38px;
       background: linear-gradient(135deg, #e5c1cd 0%, #c592a2 100%);
-      border-radius: 22px 22px 0 0;
+      border-radius: 23px 23px 0 0;
       transform: rotate(-45deg);
       transform-origin: 0 100%;
       box-shadow: 0 4px 20px rgba(229, 193, 205, 0.35);
@@ -338,458 +419,406 @@
     }
 
     @keyframes pulseHeart {
-      0%, 100% {
-        transform: scale(1);
-      }
-      15% {
-        transform: scale(1.15);
-      }
-      30% {
-        transform: scale(0.98);
-      }
-      45% {
-        transform: scale(1.1);
-      }
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(0.98); }
+      45% { transform: scale(1.1); }
     }
 
     @keyframes pulseAura {
-      0% {
-        transform: scale(0.9);
-        opacity: 0.3;
-      }
-      100% {
-        transform: scale(1.4);
-        opacity: 0.7;
-      }
+      0% { transform: scale(0.9); opacity: 0.3; }
+      100% { transform: scale(1.4); opacity: 0.7; }
     }
 
     /* ==========================================================================
-       SECTION 2 — THE LITTLE MOMENT
+       SCREEN 2 — A LITTLE MESSAGE
        ========================================================================== */
-    .moment-card {
-      text-align: center;
-      position: relative;
-    }
-
-    .moment-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-
-    .moment-line {
-      font-family: var(--font-serif);
-      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-      color: var(--text-cream);
-      line-height: 1.6;
-      opacity: 0;
-      transform: translateY(15px);
-      transition: all 0.8s var(--ease-out-expo);
-    }
-
-    .moment-line.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Decorative quote symbol */
-    .quote-icon {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      line-height: 1;
-      color: var(--rose-accent);
-      opacity: 0.3;
-      margin-bottom: -1.5rem;
-    }
-
-    /* ==========================================================================
-       SECTION 3 — A LITTLE SECRET
-       ========================================================================== */
-    .secret-box {
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin: 1.5rem 0;
-      text-align: center;
-    }
-
-    .secret-intro {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-    }
-
-    .typing-container {
-      font-family: var(--font-serif);
-      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
-      font-style: italic;
-      color: var(--text-cream);
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 1.2rem 1.5rem;
-      border-radius: 16px;
-      min-height: 3.5rem;
-      display: inline-block;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.2em;
-      background-color: var(--rose-accent);
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: blinkCursor 0.8s infinite;
-    }
-
-    @keyframes blinkCursor {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    /* ==========================================================================
-       SECTION 4 — THE MESSAGE (LETTER CARD)
-       ========================================================================== */
-    .letter-card {
-      background: linear-gradient(145deg, rgba(22, 22, 28, 0.9) 0%, rgba(14, 14, 18, 0.95) 100%);
-      border: 1px solid rgba(229, 193, 205, 0.2);
-      border-radius: 20px;
-      padding: 3.5rem 2.8rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-      position: relative;
-      text-align: left;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    /* Elegant vintage letter frame accent */
-    .letter-card::before {
-      content: '';
-      position: absolute;
-      top: 12px; left: 12px; right: 12px; bottom: 12px;
-      border: 1px dashed rgba(229, 193, 205, 0.2);
-      border-radius: 12px;
-      pointer-events: none;
-    }
-
-    .letter-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(229, 193, 205, 0.15);
-    }
-
-    .letter-title {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      color: var(--rose-accent);
-    }
-
-    .stamp-badge {
-      width: 42px;
-      height: 48px;
-      border: 2px dashed var(--rose-accent);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      background: rgba(229, 193, 205, 0.1);
-      color: var(--rose-accent);
-      transform: rotate(6deg);
-    }
-
-    .letter-body {
-      font-family: var(--font-serif);
-      font-size: clamp(1.2rem, 2.4vw, 1.45rem);
-      color: var(--text-cream);
-      line-height: 1.8;
+    .message-quote-box {
+      margin: 1.5rem 0 2rem;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
     }
 
-    .letter-signature {
-      margin-top: 1.5rem;
-      text-align: right;
+    .serif-lead {
       font-family: var(--font-serif);
-      font-style: italic;
+      font-size: clamp(1.25rem, 2.8vw, 1.6rem);
+      color: var(--text-cream);
+      line-height: 1.6;
+    }
+
+    .serif-highlight {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
       color: var(--rose-accent);
-      font-size: 1.3rem;
+      font-style: italic;
     }
 
     /* ==========================================================================
-       SECTION 5 — INTERACTIVE HEART
+       SCREEN 3 — THE BIG QUESTION & BROKEN HEART
        ========================================================================== */
-    .interactive-zone {
+    .button-stack {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
+      width: 100%;
+      margin-top: 1.8rem;
     }
 
-    .tap-hint {
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--rose-accent);
-      font-weight: 600;
-      animation: bounceHint 2s infinite;
-    }
-
-    @keyframes bounceHint {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .big-interactive-heart {
+    /* Broken Heart Animation Element */
+    .broken-heart-wrapper {
       position: relative;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, rgba(229, 193, 205, 0.25) 0%, rgba(229, 193, 205, 0) 70%);
-      border-radius: 50%;
+      width: 100px;
+      height: 90px;
+      margin: 1.5rem auto;
       display: flex;
-      align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: transform 0.4s var(--ease-spring);
-      -webkit-tap-highlight-color: transparent;
+      align-items: center;
+    }
+
+    .broken-heart-left, .broken-heart-right {
+      font-size: 3.8rem;
+      position: absolute;
+      transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 1s ease;
       user-select: none;
     }
 
-    .big-interactive-heart:hover {
-      transform: scale(1.12);
+    .broken-heart-left {
+      clip-path: polygon(0 0, 52% 0, 48% 100%, 0 100%);
     }
 
-    .big-interactive-heart:active {
-      transform: scale(0.92);
+    .broken-heart-right {
+      clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%);
     }
 
-    .heart-svg {
-      width: 64px;
-      height: 64px;
-      fill: url(#heartGradient);
-      filter: drop-shadow(0 8px 25px rgba(229, 193, 205, 0.45));
-      transition: all 0.3s ease;
+    .broken-heart-wrapper.cracked .broken-heart-left {
+      transform: translateX(-20px) rotate(-14deg);
     }
 
-    .cute-response {
-      font-family: var(--font-serif);
-      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-      color: var(--rose-accent);
-      font-style: italic;
-      min-height: 2.5rem;
+    .broken-heart-wrapper.cracked .broken-heart-right {
+      transform: translateX(20px) rotate(14deg);
+    }
+
+    /* ==========================================================================
+       FOOD SELECTION GRID
+       ========================================================================== */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      width: 100%;
+      margin: 1.2rem 0;
+      max-height: 48vh;
+      overflow-y: auto;
+      padding: 0.3rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 193, 205, 0.3) transparent;
+    }
+
+    @media (max-width: 400px) {
+      .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .food-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 1rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out-expo);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    .food-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-3px);
+      border-color: rgba(229, 193, 205, 0.25);
+    }
+
+    .food-card.selected {
+      background: rgba(229, 193, 205, 0.15);
+      border: 1.5px solid var(--rose-accent);
+      box-shadow: 0 0 20px rgba(229, 193, 205, 0.25);
+      transform: scale(1.04);
+    }
+
+    .food-card .food-emoji {
+      font-size: 2.2rem;
+      line-height: 1;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .food-card.selected .food-emoji {
+      transform: scale(1.15);
+    }
+
+    .food-card .food-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-cream);
+    }
+
+    .food-card .selected-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      background: var(--rose-accent);
+      color: #0a0a0e;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
-      transform: scale(0.9);
-      transition: all 0.5s var(--ease-spring);
+      transform: scale(0);
+      transition: all 0.3s var(--ease-spring);
     }
 
-    .cute-response.active {
+    .food-card.selected .selected-badge {
       opacity: 1;
       transform: scale(1);
     }
 
-    /* ==========================================================================
-       SECTION 6 — FINAL (DARK ELEGANT)
-       ========================================================================== */
-    #final-wrapper {
-      position: relative;
-      z-index: 10;
-      background: linear-gradient(180deg, #121218 0%, #0a0a0e 100%);
-      color: #f7f2f8;
-      width: 100%;
-      border-radius: 40px 40px 0 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 -20px 50px rgba(0,0,0,0.6);
-      overflow: hidden;
-    }
-
-    /* Twinkling Star Field Canvas */
-    #stars-canvas {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .final-container {
-      position: relative;
-      z-index: 2;
-      padding: 7rem 1.5rem 6rem;
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
-    .final-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      font-family: var(--font-serif);
-      font-size: clamp(1.3rem, 2.8vw, 1.7rem);
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .final-highlight {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    .food-selection-status {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
       color: var(--rose-accent);
-      margin-top: 1.5rem;
-      text-shadow: 0 0 25px rgba(229, 193, 205, 0.35);
-    }
-
-    .btn-dark-glow {
-      background: #e5c1cd;
-      color: #0a0a0e;
-      font-weight: 600;
-      padding: 1rem 2.4rem;
+      font-weight: 500;
+      min-height: 1.5rem;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.4rem 1rem;
       border-radius: 9999px;
-      font-size: 1.05rem;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 0 30px rgba(229, 193, 205, 0.35);
-      transition: all 0.4s ease;
-    }
-
-    .btn-dark-glow:hover {
-      background: #ffffff;
-      color: #0a0a0e;
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 0 45px rgba(255, 255, 255, 0.5);
+      display: inline-block;
+      border: 1px solid rgba(229, 193, 205, 0.12);
     }
 
     /* ==========================================================================
-       FINAL MODAL OVERLAY
+       DATE & TIME SELECTION
        ========================================================================== */
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(10, 10, 14, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 200;
+    .datetime-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin: 1.2rem 0;
+      text-align: left;
+    }
+
+    .form-group-block {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .form-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--rose-accent);
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.6s ease;
+      gap: 0.4rem;
     }
 
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-card {
-      background: linear-gradient(135deg, #1a1a24 0%, #0d0d12 100%);
-      border: 1px solid rgba(229, 193, 205, 0.25);
-      border-radius: 32px;
-      padding: 3.5rem 2.5rem;
-      text-align: center;
-      max-width: 480px;
+    .custom-date-input {
       width: 100%;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px rgba(229, 193, 205, 0.15);
-      transform: scale(0.85) translateY(20px);
-      transition: transform 0.6s var(--ease-spring);
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: scale(1) translateY(0);
-    }
-
-    .modal-tulip {
-      font-size: 3.5rem;
-      margin-bottom: 1rem;
-      display: inline-block;
-      animation: floatTulip 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatTulip {
-      0% { transform: translateY(0) rotate(-5deg); }
-      100% { transform: translateY(-10px) rotate(5deg); }
-    }
-
-    .modal-text {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
       color: var(--text-cream);
-      margin-bottom: 2rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+      color-scheme: dark;
+    }
+
+    .custom-date-input:focus {
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 15px rgba(229, 193, 205, 0.2);
+    }
+
+    .formatted-date-badge {
+      font-size: 0.92rem;
+      color: #ffffff;
+      font-weight: 500;
+      background: rgba(229, 193, 205, 0.15);
+      border: 1px solid rgba(229, 193, 205, 0.3);
+      padding: 0.5rem 0.9rem;
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .formatted-date-badge.active {
+      display: flex;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    @media (max-width: 400px) {
+      .time-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .time-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 0.8rem 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-cream);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .time-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(229, 193, 205, 0.25);
+    }
+
+    .time-card.selected {
+      background: rgba(229, 193, 205, 0.18);
+      border: 1.5px solid var(--rose-accent);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(229, 193, 205, 0.25);
+    }
+
+    .custom-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .custom-time-input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 0.55rem 0.9rem;
+      color: var(--rose-accent);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.3s ease;
+      color-scheme: dark;
+    }
+
+    .custom-time-input:focus {
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 15px rgba(229, 193, 205, 0.2);
+    }
+
+    /* Summary display preview */
+    .dt-summary-box {
+      background: rgba(229, 193, 205, 0.08);
+      border: 1px solid rgba(229, 193, 205, 0.2);
+      border-radius: 16px;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      text-align: center;
     }
 
     /* ==========================================================================
-       ANIMATIONS & REVEAL ON SCROLL
+       CONFIRMATION SCREEN
        ========================================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+    .summary-card-plan {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(229, 193, 205, 0.25);
+      border-radius: 20px;
+      padding: 1.4rem 1.2rem;
+      margin: 1.2rem 0;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
     }
 
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    .plan-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 1rem;
     }
 
-    /* Responsive adjustments for mobile */
-    @media (max-width: 640px) {
-      .section {
-        padding: 4rem 1.2rem;
-      }
-      .glass-card {
-        padding: 2.2rem 1.4rem;
-        border-radius: 22px;
-      }
-      .letter-card {
-        padding: 2.2rem 1.5rem;
-      }
-      .nav-header {
-        top: 1rem;
-        padding: 0.4rem 1rem;
-      }
+    .plan-label {
+      font-weight: 600;
+      color: var(--rose-accent);
+      min-width: 65px;
+    }
+
+    .plan-val {
+      color: var(--text-cream);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       CELEBRATION SCREEN
+       ========================================================================== */
+    .celebration-highlight-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 193, 205, 0.25);
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      margin: 1.5rem 0;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Glow Background Orbs for Sophisticated Dark Theme -->
-  <div style="position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;">
-    <div style="position: absolute; top: -15%; right: -10%; width: 650px; height: 650px; background: #2a1015; border-radius: 50%; filter: blur(140px); opacity: 0.35;"></div>
-    <div style="position: absolute; bottom: 5%; left: -10%; width: 550px; height: 550px; background: #1a1a2e; border-radius: 50%; filter: blur(120px); opacity: 0.25;"></div>
+  <!-- Background Glows -->
+  <div class="ambient-glows">
+    <div class="glow-orb-1" id="orb-1"></div>
+    <div class="glow-orb-2" id="orb-2"></div>
   </div>
 
-  <!-- SVG Gradients for Icons -->
-  <svg width="0" height="0" style="position:absolute;">
-    <defs>
-      <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f5d5de" />
-        <stop offset="50%" stop-color="#e5c1cd" />
-        <stop offset="100%" stop-color="#c592a2" />
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <!-- Ambient Particle Canvas -->
+  <!-- Canvases for Particles and Confetti -->
   <canvas id="ambient-canvas"></canvas>
+  <canvas id="effects-canvas"></canvas>
 
-  <!-- Top Floating Header -->
-  <header class="nav-header" id="nav-header">
+  <!-- Top Navigation Pill -->
+  <header class="nav-header">
     <div class="nav-title">A Little Secret ✨</div>
-    <button class="sound-toggle" id="sound-btn" aria-label="Toggle ambient sound chime" title="Toggle soft sound">
+    <button class="sound-toggle" id="sound-btn" aria-label="Toggle ambient sound" title="Toggle sound chimes">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-wave" style="display:none;"></path>
@@ -799,450 +828,795 @@
     </button>
   </header>
 
-  <!-- ==========================================================================
-       HERO SECTION (SECTION 1)
-       ========================================================================== -->
-  <section class="section" id="hero">
-    <div class="hero-content reveal active">
-      <h1>Hey, You... ✨</h1>
-      
-      <p class="subheading">
-        I made a little something for someone who made an ordinary day a little more interesting.
-      </p>
+  <!-- Main Application Container -->
+  <main class="app-container">
 
-      <!-- Animated CSS Heart -->
-      <div class="heart-wrapper" id="hero-heart-trigger" title="Click me!">
-        <div class="heart-aura"></div>
-        <div class="css-heart"></div>
-      </div>
+    <!-- ==========================================================================
+         SCREEN 1 — OPENING / HERO
+         ========================================================================== -->
+    <section class="screen active" id="screen-hero">
+      <div class="glass-card">
+        <h1>Hey, You... ✨</h1>
+        <p class="subheading" style="margin-top: 1rem;">
+          I made a tiny little surprise for someone who made an ordinary day a little more interesting.
+        </p>
 
-      <button class="btn-primary" id="btn-to-moment">
-        <span>There's a little surprise</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 2 — THE LITTLE MOMENT
-       ========================================================================== -->
-  <section class="section" id="moment">
-    <div class="glass-card moment-card reveal">
-      <div class="quote-icon">“</div>
-      <h2>Sometimes, it's the smallest moments...</h2>
-      
-      <div class="moment-lines">
-        <div class="moment-line">One simple conversation.</div>
-        <div class="moment-line">One genuine smile.</div>
-        <div class="moment-line" style="font-weight: 500; color: var(--rose-accent);">
-          And somehow, an ordinary day doesn't feel quite so ordinary anymore.
+        <div class="hero-heart-container" id="hero-heart-btn" title="Tap the heart!">
+          <div class="hero-heart-aura"></div>
+          <div class="css-heart"></div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ==========================================================================
-       SECTION 3 — A LITTLE SECRET
-       ========================================================================== -->
-  <section class="section" id="secret">
-    <div class="glass-card reveal">
-      <h2>Can you guess?</h2>
-      
-      <div class="secret-box">
-        <p class="secret-intro">Someone walked into a place expecting nothing special...</p>
+        <button class="btn-primary" id="btn-start-surprise">
+          <span>Open Your Little Surprise 💌</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCREEN 2 — A LITTLE MESSAGE
+         ========================================================================== -->
+    <section class="screen" id="screen-message">
+      <div class="glass-card">
+        <h2>One Small Question...</h2>
         
-        <div class="typing-container">
-          <span id="typing-text"></span><span class="typing-cursor" id="typing-cursor"></span>
+        <div class="message-quote-box">
+          <p class="serif-lead">
+            Sometimes you meet someone for just a few minutes, and somehow that little moment stays in your mind.
+          </p>
+          <p class="serif-highlight">
+            So... I wanted to ask you something. 😊
+          </p>
+        </div>
+
+        <button class="btn-primary" id="btn-to-big-question">
+          <span>Continue →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCREEN 3 — THE BIG QUESTION
+         ========================================================================== -->
+    <section class="screen" id="screen-big-question">
+      <div class="glass-card">
+        <!-- Main Question State -->
+        <div id="big-q-main">
+          <h2>Can you make my day a little happier?</h2>
+          
+          <div class="button-stack" style="margin-top: 2rem;">
+            <button class="btn-primary" id="btn-friend-yes" style="width: 100%;">
+              Can you make me just your friend? 💗
+            </button>
+            <button class="btn-secondary" id="btn-maybe-not" style="width: 100%;">
+              Maybe not 🙈
+            </button>
+          </div>
+        </div>
+
+        <!-- Playful No-Guilt "Maybe Not" View -->
+        <div id="big-q-no" style="display: none;">
+          <div class="broken-heart-wrapper" id="heart-break-anim-1">
+            <div class="broken-heart-left">❤️</div>
+            <div class="broken-heart-right">❤️</div>
+          </div>
+          
+          <h3 style="color: var(--text-cream); margin-bottom: 0.8rem;">That's completely okay. 😊</h3>
+          <p class="subheading" style="margin-bottom: 1.8rem;">
+            No pressure at all. I still hope you have a beautiful day. 🌷
+          </p>
+
+          <button class="btn-secondary" id="btn-back-to-q3">
+            <span>Go Back</span>
+          </button>
         </div>
       </div>
+    </section>
 
-      <button class="btn-secondary" id="btn-to-message">
-        <span>One More Thing</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
-    </div>
-  </section>
+    <!-- ==========================================================================
+         SCREEN 4 — FOOD SELECTION
+         ========================================================================== -->
+    <section class="screen" id="screen-food">
+      <div class="glass-card">
+        <h2>What would you like to eat? 🍽️</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.2rem;">
+          Select one or multiple delicious options
+        </p>
+
+        <!-- Food Cards Grid -->
+        <div class="food-grid" id="food-grid">
+          <div class="food-card" data-food="Burger" data-emoji="🍔">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍔</span>
+            <span class="food-name">Burger</span>
+          </div>
+
+          <div class="food-card" data-food="Pizza" data-emoji="🍕">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍕</span>
+            <span class="food-name">Pizza</span>
+          </div>
+
+          <div class="food-card" data-food="Fried Chicken" data-emoji="🍗">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍗</span>
+            <span class="food-name">Fried Chicken</span>
+          </div>
+
+          <div class="food-card" data-food="Shawarma" data-emoji="🌯">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🌯</span>
+            <span class="food-name">Shawarma</span>
+          </div>
+
+          <div class="food-card" data-food="Fries" data-emoji="🍟">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍟</span>
+            <span class="food-name">Fries</span>
+          </div>
+
+          <div class="food-card" data-food="Sandwich" data-emoji="🥪">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🥪</span>
+            <span class="food-name">Sandwich</span>
+          </div>
+
+          <div class="food-card" data-food="Noodles" data-emoji="🍜">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍜</span>
+            <span class="food-name">Noodles</span>
+          </div>
+
+          <div class="food-card" data-food="Cake" data-emoji="🍰">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍰</span>
+            <span class="food-name">Cake</span>
+          </div>
+
+          <div class="food-card" data-food="Ice Cream" data-emoji="🍨">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍨</span>
+            <span class="food-name">Ice Cream</span>
+          </div>
+
+          <div class="food-card" data-food="Juice" data-emoji="🥤">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🥤</span>
+            <span class="food-name">Juice</span>
+          </div>
+
+          <div class="food-card" data-food="Coffee" data-emoji="☕">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">☕</span>
+            <span class="food-name">Coffee</span>
+          </div>
+
+          <div class="food-card" data-food="Chocolate" data-emoji="🍫">
+            <div class="selected-badge">✓</div>
+            <span class="food-emoji">🍫</span>
+            <span class="food-name">Chocolate</span>
+          </div>
+        </div>
+
+        <div class="food-selection-status" id="food-status-text">
+          Selected: None
+        </div>
+
+        <div style="margin-top: 1.2rem;">
+          <button class="btn-primary" id="btn-confirm-food" disabled>
+            <span>Continue →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCREEN 5 — DATE & TIME SELECTION
+         ========================================================================== -->
+    <section class="screen" id="screen-datetime">
+      <div class="glass-card">
+        <h2>When should we go? 📅</h2>
+
+        <div class="datetime-section">
+          
+          <!-- DATE PICKER BLOCK -->
+          <div class="form-group-block">
+            <label class="form-label">
+              <span>Choose a date:</span>
+            </label>
+            <input type="date" id="date-picker" class="custom-date-input" />
+            
+            <div class="formatted-date-badge" id="date-status-badge">
+              <span>Date selected ✓</span>
+              <strong id="formatted-date-text" style="color: var(--rose-accent);"></strong>
+            </div>
+          </div>
+
+          <!-- TIME PICKER BLOCK -->
+          <div class="form-group-block">
+            <label class="form-label">
+              <span>What time works for you? ⏰</span>
+            </label>
+
+            <div class="time-grid" id="time-grid">
+              <div class="time-card" data-time="4:00 PM">4:00 PM</div>
+              <div class="time-card" data-time="5:00 PM">5:00 PM</div>
+              <div class="time-card" data-time="6:00 PM">6:00 PM</div>
+              <div class="time-card" data-time="7:00 PM">7:00 PM</div>
+              <div class="time-card" data-time="8:00 PM">8:00 PM</div>
+              <div class="time-card" data-time="9:00 PM">9:00 PM</div>
+            </div>
+
+            <div class="custom-time-row">
+              <span style="font-size: 0.88rem; color: var(--text-muted);">Choose another time:</span>
+              <input type="time" id="custom-time-picker" class="custom-time-input" />
+            </div>
+          </div>
+
+          <!-- SUMMARY DISPLAY PREVIEW -->
+          <div class="dt-summary-box" id="dt-preview-box">
+            <div><strong style="color: var(--rose-accent);">Date:</strong> <span id="dt-prev-date">Not selected</span></div>
+            <div><strong style="color: var(--rose-accent);">Time:</strong> <span id="dt-prev-time">Not selected</span></div>
+          </div>
+
+        </div>
+
+        <button class="btn-primary" id="btn-confirm-datetime" disabled style="margin-top: 0.5rem;">
+          <span>Continue →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCREEN 6 — CONFIRMATION SCREEN
+         ========================================================================== -->
+    <section class="screen" id="screen-confirm">
+      <div class="glass-card">
+        
+        <!-- Question Main State -->
+        <div id="confirm-q-main">
+          <h2>Your Little Plan ❤️</h2>
+
+          <div class="summary-card-plan">
+            <div class="plan-row">
+              <span class="plan-label">Food:</span>
+              <span class="plan-val" id="confirm-food-val">Burger 🍔</span>
+            </div>
+            <div class="plan-row">
+              <span class="plan-label">Date:</span>
+              <span class="plan-val" id="confirm-date-val">📅 Saturday, August 15, 2026</span>
+            </div>
+            <div class="plan-row">
+              <span class="plan-label">Time:</span>
+              <span class="plan-val" id="confirm-time-val">⏰ 7:00 PM</span>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom: 0.5rem;">
+            Are you agree to meet me? ❤️
+          </h3>
+
+          <div class="button-stack" style="margin-top: 1.5rem;">
+            <button class="btn-primary" id="btn-final-yes" style="width: 100%;">
+              Yes, Let's Meet ❤️
+            </button>
+            <button class="btn-secondary btn-outline-danger" id="btn-final-no" style="width: 100%;">
+              Not This Time
+            </button>
+          </div>
+        </div>
+
+        <!-- Respectful No-Pressure "Not This Time" View -->
+        <div id="confirm-q-no" style="display: none;">
+          <div class="broken-heart-wrapper" id="heart-break-anim-2">
+            <div class="broken-heart-left">❤️</div>
+            <div class="broken-heart-right">❤️</div>
+          </div>
+
+          <h2 style="margin-bottom: 0.8rem;">That's okay. ❤️</h2>
+          <p class="subheading" style="line-height: 1.6; margin-bottom: 2rem;">
+            No pressure at all.<br>
+            Maybe another day... or maybe just friends. 😊
+          </p>
+
+          <button class="btn-secondary" id="btn-try-again">
+            <span>Go Back</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SCREEN 7 — CELEBRATION & WHATSAPP
+         ========================================================================== -->
+    <section class="screen" id="screen-celebration">
+      <div class="glass-card" style="text-align: center;">
+        <div style="font-size: 3.5rem; margin-bottom: 0.5rem; animation: floatTulip 3s ease-in-out infinite alternate;">🎉</div>
+        <h2>I'm really happy! ❤️</h2>
+
+        <div class="celebration-highlight-box">
+          <p style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--rose-accent);">
+            See you on <strong id="cel-date-str" style="color: #ffffff;"></strong> at <strong id="cel-time-str" style="color: #ffffff;"></strong>.
+          </p>
+
+          <div style="margin-top: 0.8rem; font-size: 1rem; color: var(--text-cream);">
+            Food: <span id="cel-food-str" style="font-weight: 600; color: var(--rose-accent);"></span>
+          </div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
+          Press <strong>Done</strong> to open WhatsApp and send your choices! 📲
+        </p>
+
+        <button class="btn-primary" id="btn-whatsapp-done">
+          <span>Done 💌</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
 
   <!-- ==========================================================================
-       SECTION 4 — THE MESSAGE
-       ========================================================================== -->
-  <section class="section" id="message">
-    <div class="letter-card reveal">
-      <div class="letter-header">
-        <h2 class="letter-title">For You 💌</h2>
-        <div class="stamp-badge">🌸</div>
-      </div>
-
-      <div class="letter-body">
-        <p>I don't know where this little story goes,</p>
-        <p>and I'm not trying to rush it.</p>
-        <p style="margin-top: 0.5rem; font-style: italic; color: var(--rose-accent);">I just wanted to say...</p>
-        <p>You seem genuinely lovely,</p>
-        <p>and your smile made my day a little better.</p>
-        <p style="margin-top: 0.8rem; font-weight: 600;">That's all. 🌸</p>
-      </div>
-
-      <div class="letter-signature">
-        ~ A thoughtful note
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 5 — INTERACTIVE HEART
-       ========================================================================== -->
-  <section class="section" id="interactive">
-    <div class="glass-card interactive-zone reveal">
-      <div class="tap-hint">Tap the heart</div>
-      
-      <div class="big-interactive-heart" id="tap-heart">
-        <svg class="heart-svg" viewBox="0 0 24 24">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-      </div>
-
-      <div class="cute-response" id="cute-response-text">
-        Okay... that's enough cuteness for today. ❤️
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 6 — FINAL (DARK ELEGANT)
-       ========================================================================== -->
-  <div id="final-wrapper">
-    <canvas id="stars-canvas"></canvas>
-    
-    <div class="final-container reveal">
-      <div class="final-lines">
-        <p>Maybe we'll talk again.</p>
-        <p>Maybe we'll become good friends.</p>
-        <p>Maybe this is just a tiny moment.</p>
-      </div>
-
-      <div class="final-highlight">
-        Either way...<br>
-        I'm glad I met you. ✨
-      </div>
-
-      <button class="btn-dark-glow" id="btn-close-secret">
-        Close the little secret
-      </button>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       FINAL MODAL OVERLAY
-       ========================================================================== -->
-  <div class="modal-overlay" id="final-modal">
-    <div class="modal-card">
-      <div class="modal-tulip">🌷</div>
-      <h3 class="modal-text">Have a beautiful day.</h3>
-      <button class="btn-secondary" id="btn-restart" style="margin-top: 1rem;">
-        <span>Visit again ✨</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       JAVASCRIPT LOGIC
+       JAVASCRIPT APP LOGIC
        ========================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
       /* ==========================================================================
-         1. AMBIENT PARTICLES CANVAS (LIGHT BACKGROUND)
+         1. STATE & TEMPORARY VARIABLES
          ========================================================================== */
-      const canvas = document.getElementById('ambient-canvas');
-      const ctx = canvas.getContext('2d');
-      let width, height;
+      const state = {
+        selectedFoods: [], // Store selected food items e.g. ["Burger 🍔", "Fries 🍟"]
+        selectedDateRaw: '', // "YYYY-MM-DD"
+        selectedDateFormatted: '', // "Saturday, August 15, 2026"
+        selectedTime: '', // "7:00 PM"
+        phone: '923702389854' // WhatsApp target format (03702389854)
+      };
+
+      /* ==========================================================================
+         2. NAVIGATION & SCREEN TRANSITIONS
+         ========================================================================== */
+      const screens = {
+        hero: document.getElementById('screen-hero'),
+        message: document.getElementById('screen-message'),
+        bigQ: document.getElementById('screen-big-question'),
+        food: document.getElementById('screen-food'),
+        datetime: document.getElementById('screen-datetime'),
+        confirm: document.getElementById('screen-confirm'),
+        celebration: document.getElementById('screen-celebration')
+      };
+
+      function goToScreen(targetScreen) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        setTimeout(() => {
+          targetScreen.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 150);
+      }
+
+      /* Date Formatting Utility */
+      function formatDateNice(dateStr) {
+        if (!dateStr) return '';
+        const [year, month, day] = dateStr.split('-').map(Number);
+        const dateObj = new Date(year, month - 1, day);
+        return dateObj.toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        }); // e.g. "Saturday, August 15, 2026"
+      }
+
+      /* ==========================================================================
+         3. HERO & MESSAGE NAVIGATION
+         ========================================================================== */
+      document.getElementById('btn-start-surprise').addEventListener('click', () => {
+        playChime(523.25, 'sine');
+        goToScreen(screens.message);
+      });
+
+      document.getElementById('hero-heart-btn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnHeartsBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        playChime(659.25, 'sine');
+      });
+
+      document.getElementById('btn-to-big-question').addEventListener('click', () => {
+        playChime(587.33, 'sine');
+        goToScreen(screens.bigQ);
+      });
+
+      /* ==========================================================================
+         4. BIG QUESTION (MAYBE NOT / FRIEND YES)
+         ========================================================================== */
+      const bigQMain = document.getElementById('big-q-main');
+      const bigQNo = document.getElementById('big-q-no');
+      const heartBreakAnim1 = document.getElementById('heart-break-anim-1');
+
+      document.getElementById('btn-maybe-not').addEventListener('click', () => {
+        playChime(349.23, 'triangle');
+        bigQMain.style.display = 'none';
+        bigQNo.style.display = 'block';
+        setTimeout(() => {
+          heartBreakAnim1.classList.add('cracked');
+        }, 80);
+      });
+
+      document.getElementById('btn-back-to-q3').addEventListener('click', () => {
+        playChime(523.25, 'sine');
+        heartBreakAnim1.classList.remove('cracked');
+        bigQNo.style.display = 'none';
+        bigQMain.style.display = 'block';
+      });
+
+      document.getElementById('btn-friend-yes').addEventListener('click', () => {
+        playChime(659.25, 'sine');
+        goToScreen(screens.food);
+      });
+
+      /* ==========================================================================
+         5. FOOD SELECTION LOGIC
+         ========================================================================== */
+      const foodCards = document.querySelectorAll('.food-card');
+      const foodStatusText = document.getElementById('food-status-text');
+      const btnConfirmFood = document.getElementById('btn-confirm-food');
+
+      function updateFoodStatus() {
+        const selected = Array.from(document.querySelectorAll('.food-card.selected'))
+          .map(c => c.getAttribute('data-food'));
+
+        state.selectedFoods = Array.from(document.querySelectorAll('.food-card.selected'))
+          .map(c => `${c.getAttribute('data-food')} ${c.getAttribute('data-emoji')}`);
+
+        if (selected.length > 0) {
+          foodStatusText.textContent = `Selected: ${selected.join(', ')}`;
+          btnConfirmFood.disabled = false;
+        } else {
+          foodStatusText.textContent = `Selected: None`;
+          btnConfirmFood.disabled = true;
+        }
+      }
+
+      foodCards.forEach(card => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('selected');
+          playChime(card.classList.contains('selected') ? 783.99 : 523.25, 'sine');
+          updateFoodStatus();
+        });
+      });
+
+      btnConfirmFood.addEventListener('click', () => {
+        if (state.selectedFoods.length === 0) return;
+        playChime(659.25, 'sine');
+        goToScreen(screens.datetime);
+      });
+
+      /* ==========================================================================
+         6. DATE & TIME SELECTION LOGIC
+         ========================================================================== */
+      const datePicker = document.getElementById('date-picker');
+      const dateStatusBadge = document.getElementById('date-status-badge');
+      const formattedDateText = document.getElementById('formatted-date-text');
+      const timeCards = document.querySelectorAll('.time-card');
+      const customTimePicker = document.getElementById('custom-time-picker');
+      const btnConfirmDateTime = document.getElementById('btn-confirm-datetime');
+      
+      const dtPrevDate = document.getElementById('dt-prev-date');
+      const dtPrevTime = document.getElementById('dt-prev-time');
+
+      // Set minimum date automatically to TODAY in user's local timezone
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      const minDateStr = `${year}-${month}-${day}`;
+      datePicker.min = minDateStr;
+
+      function updateDateTimeValidation() {
+        // Check date
+        if (state.selectedDateRaw) {
+          state.selectedDateFormatted = formatDateNice(state.selectedDateRaw);
+          formattedDateText.textContent = state.selectedDateFormatted;
+          dateStatusBadge.classList.add('active');
+          dtPrevDate.textContent = state.selectedDateFormatted;
+        } else {
+          dateStatusBadge.classList.remove('active');
+          dtPrevDate.textContent = 'Not selected';
+        }
+
+        // Check time
+        if (state.selectedTime) {
+          dtPrevTime.textContent = state.selectedTime;
+        } else {
+          dtPrevTime.textContent = 'Not selected';
+        }
+
+        // Enable continue button only when BOTH date and time are chosen
+        if (state.selectedDateRaw && state.selectedTime) {
+          btnConfirmDateTime.disabled = false;
+        } else {
+          btnConfirmDateTime.disabled = true;
+        }
+      }
+
+      datePicker.addEventListener('change', (e) => {
+        state.selectedDateRaw = e.target.value;
+        playChime(783.99, 'sine');
+        updateDateTimeValidation();
+      });
+
+      timeCards.forEach(card => {
+        card.addEventListener('click', () => {
+          timeCards.forEach(c => c.classList.remove('selected'));
+          customTimePicker.value = '';
+          card.classList.add('selected');
+          state.selectedTime = card.getAttribute('data-time');
+          playChime(880, 'sine');
+          updateDateTimeValidation();
+        });
+      });
+
+      customTimePicker.addEventListener('change', (e) => {
+        timeCards.forEach(c => c.classList.remove('selected'));
+        const val = e.target.value; // e.g. "19:00"
+        if (val) {
+          const [h, m] = val.split(':');
+          let hours = parseInt(h, 10);
+          const ampm = hours >= 12 ? 'PM' : 'AM';
+          hours = hours % 12 || 12;
+          state.selectedTime = `${hours}:${m} ${ampm}`;
+          playChime(880, 'sine');
+        } else {
+          state.selectedTime = '';
+        }
+        updateDateTimeValidation();
+      });
+
+      btnConfirmDateTime.addEventListener('click', () => {
+        if (!state.selectedDateRaw || !state.selectedTime) return;
+        playChime(659.25, 'sine');
+
+        // Populate Confirmation Screen Details
+        document.getElementById('confirm-food-val').textContent = state.selectedFoods.join(', ');
+        document.getElementById('confirm-date-val').textContent = `📅 ${state.selectedDateFormatted}`;
+        document.getElementById('confirm-time-val').textContent = `⏰ ${state.selectedTime}`;
+
+        goToScreen(screens.confirm);
+      });
+
+      /* ==========================================================================
+         7. CONFIRMATION SCREEN (YES / NOT THIS TIME)
+         ========================================================================== */
+      const confirmQMain = document.getElementById('confirm-q-main');
+      const confirmQNo = document.getElementById('confirm-q-no');
+      const heartBreakAnim2 = document.getElementById('heart-break-anim-2');
+
+      document.getElementById('btn-final-no').addEventListener('click', () => {
+        playChime(349.23, 'triangle');
+        confirmQMain.style.display = 'none';
+        confirmQNo.style.display = 'block';
+
+        // Deep red atmospheric shift
+        document.getElementById('orb-1').style.background = '#28050a';
+        document.getElementById('orb-2').style.background = '#180005';
+
+        setTimeout(() => {
+          heartBreakAnim2.classList.add('cracked');
+        }, 80);
+      });
+
+      document.getElementById('btn-try-again').addEventListener('click', () => {
+        playChime(523.25, 'sine');
+        heartBreakAnim2.classList.remove('cracked');
+        
+        // Restore background glows
+        document.getElementById('orb-1').style.background = '#2a1015';
+        document.getElementById('orb-2').style.background = '#1a1a2e';
+
+        confirmQNo.style.display = 'none';
+        confirmQMain.style.display = 'block';
+      });
+
+      document.getElementById('btn-final-yes').addEventListener('click', () => {
+        playChime(880, 'sine');
+
+        // Populate Celebration Details
+        document.getElementById('cel-date-str').textContent = state.selectedDateFormatted;
+        document.getElementById('cel-time-str').textContent = state.selectedTime;
+        document.getElementById('cel-food-str').textContent = state.selectedFoods.join(', ');
+
+        triggerConfettiBurst();
+        goToScreen(screens.celebration);
+      });
+
+      /* ==========================================================================
+         8. WHATSAPP DONE BUTTON
+         ========================================================================== */
+      document.getElementById('btn-whatsapp-done').addEventListener('click', () => {
+        playChime(1046.50, 'sine');
+
+        const foodText = state.selectedFoods.join(', ');
+        const dateText = state.selectedDateFormatted;
+        const timeText = state.selectedTime;
+
+        // Dynamic pre-filled WhatsApp message
+        const rawMessage = `Hey! 😊 I chose ${foodText} for ${dateText} at ${timeText}. ❤️`;
+        const encodedMsg = encodeURIComponent(rawMessage);
+        const waUrl = `https://wa.me/${state.phone}?text=${encodedMsg}`;
+
+        window.open(waUrl, '_blank');
+      });
+
+      /* ==========================================================================
+         9. AMBIENT PARTICLES & CONFETTI CANVAS
+         ========================================================================== */
+      const ambCanvas = document.getElementById('ambient-canvas');
+      const ambCtx = ambCanvas.getContext('2d');
+      let w, h;
       let particles = [];
 
       function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        w = ambCanvas.width = window.innerWidth;
+        h = ambCanvas.height = window.innerHeight;
       }
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
 
-      class AmbientParticle {
+      class Particle {
         constructor() {
           this.reset();
         }
 
         reset() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.size = Math.random() * 3.5 + 1;
-          this.speedY = -(Math.random() * 0.4 + 0.1);
-          this.speedX = (Math.random() - 0.5) * 0.3;
-          this.opacity = Math.random() * 0.5 + 0.15;
-          this.color = Math.random() > 0.4 ? 'rgba(229, 193, 205, ' : 'rgba(253, 245, 230, ';
-          this.isHeart = Math.random() < 0.15; // 15% chance to be a tiny floating heart
+          this.x = Math.random() * w;
+          this.y = Math.random() * h;
+          this.size = Math.random() * 3 + 1;
+          this.speedY = -(Math.random() * 0.35 + 0.1);
+          this.speedX = (Math.random() - 0.5) * 0.25;
+          this.opacity = Math.random() * 0.45 + 0.15;
+          this.color = Math.random() > 0.3 ? 'rgba(229, 193, 205, ' : 'rgba(253, 245, 230, ';
+          this.isHeart = Math.random() < 0.12;
         }
 
         update() {
           this.y += this.speedY;
           this.x += this.speedX;
           if (this.y < -10) {
-            this.y = height + 10;
-            this.x = Math.random() * width;
+            this.y = h + 10;
+            this.x = Math.random() * w;
           }
         }
 
         draw() {
-          ctx.save();
-          ctx.fillStyle = this.color + this.opacity + ')';
+          ambCtx.save();
+          ambCtx.fillStyle = this.color + this.opacity + ')';
           if (this.isHeart) {
-            ctx.font = `${this.size * 3}px serif`;
-            ctx.fillText('♥', this.x, this.y);
+            ambCtx.font = `${this.size * 3.2}px serif`;
+            ambCtx.fillText('♥', this.x, this.y);
           } else {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
+            ambCtx.beginPath();
+            ambCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ambCtx.fill();
           }
-          ctx.restore();
+          ambCtx.restore();
         }
       }
 
-      for (let i = 0; i < 45; i++) {
-        particles.push(new AmbientParticle());
-      }
+      for (let i = 0; i < 40; i++) particles.push(new Particle());
 
-      function animateParticles() {
-        ctx.clearRect(0, 0, width, height);
+      function animateAmbient() {
+        ambCtx.clearRect(0, 0, w, h);
         particles.forEach(p => {
           p.update();
           p.draw();
         });
-        requestAnimationFrame(animateParticles);
+        requestAnimationFrame(animateAmbient);
       }
-      animateParticles();
+      animateAmbient();
 
-      /* ==========================================================================
-         2. TWINKLING STARS CANVAS (FINAL DARK SECTION)
-         ========================================================================== */
-      const starsCanvas = document.getElementById('stars-canvas');
-      const starsCtx = starsCanvas.getContext('2d');
-      let starsWidth, starsHeight;
-      let stars = [];
+      /* Dynamic Confetti & Hearts Burst Effect */
+      const effCanvas = document.getElementById('effects-canvas');
+      const effCtx = effCanvas.getContext('2d');
+      let confettiList = [];
 
-      function resizeStarsCanvas() {
-        starsWidth = starsCanvas.width = starsCanvas.parentElement.offsetWidth;
-        starsHeight = starsCanvas.height = starsCanvas.parentElement.offsetHeight;
+      function resizeEffCanvas() {
+        effCanvas.width = window.innerWidth;
+        effCanvas.height = window.innerHeight;
       }
-      resizeStarsCanvas();
-      window.addEventListener('resize', resizeStarsCanvas);
+      resizeEffCanvas();
+      window.addEventListener('resize', resizeEffCanvas);
 
-      class Star {
-        constructor() {
-          this.x = Math.random() * starsWidth;
-          this.y = Math.random() * starsHeight;
-          this.size = Math.random() * 2 + 0.5;
-          this.alpha = Math.random();
-          this.speed = Math.random() * 0.02 + 0.005;
-          this.growing = Math.random() > 0.5;
+      function triggerConfettiBurst() {
+        confettiList = [];
+        const colors = ['#e5c1cd', '#f5d5de', '#c81e3a', '#ffffff', '#d4af37'];
+        for (let i = 0; i < 90; i++) {
+          confettiList.push({
+            x: window.innerWidth / 2,
+            y: window.innerHeight / 2 - 50,
+            vx: (Math.random() - 0.5) * 16,
+            vy: (Math.random() - 0.7) * 16,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 10,
+            opacity: 1,
+            shape: Math.random() > 0.4 ? 'circle' : 'rect'
+          });
         }
-
-        update() {
-          if (this.growing) {
-            this.alpha += this.speed;
-            if (this.alpha >= 0.9) this.growing = false;
-          } else {
-            this.alpha -= this.speed;
-            if (this.alpha <= 0.1) this.growing = true;
-          }
-        }
-
-        draw() {
-          starsCtx.save();
-          starsCtx.fillStyle = `rgba(252, 232, 235, ${this.alpha})`;
-          starsCtx.beginPath();
-          starsCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          starsCtx.fill();
-          starsCtx.restore();
-        }
+        animateConfetti();
       }
 
-      for (let i = 0; i < 70; i++) {
-        stars.push(new Star());
-      }
+      function animateConfetti() {
+        effCtx.clearRect(0, 0, effCanvas.width, effCanvas.height);
+        let active = false;
 
-      function animateStars() {
-        starsCtx.clearRect(0, 0, starsWidth, starsHeight);
-        stars.forEach(s => {
-          s.update();
-          s.draw();
-        });
-        requestAnimationFrame(animateStars);
-      }
-      animateStars();
+        confettiList.forEach(c => {
+          if (c.opacity > 0) {
+            active = true;
+            c.x += c.vx;
+            c.y += c.vy;
+            c.vy += 0.25; // gravity
+            c.rotation += c.vRot;
+            c.opacity -= 0.008;
 
-      /* ==========================================================================
-         3. SMOOTH SCROLLING NAVIGATION
-         ========================================================================== */
-      document.getElementById('btn-to-moment').addEventListener('click', () => {
-        document.getElementById('moment').scrollIntoView({ behavior: 'smooth' });
-        playSoftChime(523.25, 'sine'); // C5 chime
-      });
+            effCtx.save();
+            effCtx.translate(c.x, c.y);
+            effCtx.rotate((c.rotation * Math.PI) / 180);
+            effCtx.fillStyle = c.color;
+            effCtx.globalAlpha = Math.max(0, c.opacity);
 
-      document.getElementById('btn-to-message').addEventListener('click', () => {
-        document.getElementById('message').scrollIntoView({ behavior: 'smooth' });
-        playSoftChime(659.25, 'sine'); // E5 chime
-      });
-
-      /* ==========================================================================
-         4. REVEAL-ON-SCROLL & TYPING ANIMATION OBSERVER
-         ========================================================================== */
-      const reveals = document.querySelectorAll('.reveal');
-      
-      const observerOptions = {
-        threshold: 0.25
-      };
-
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-
-            // Trigger section-specific staggered animations
-            if (entry.target.contains(document.querySelector('.moment-lines'))) {
-              const lines = entry.target.querySelectorAll('.moment-line');
-              lines.forEach((line, index) => {
-                setTimeout(() => {
-                  line.classList.add('in-view');
-                }, index * 400);
-              });
+            if (c.shape === 'rect') {
+              effCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 1.4);
+            } else {
+              effCtx.beginPath();
+              effCtx.arc(0, 0, c.size / 2, 0, Math.PI * 2);
+              effCtx.fill();
             }
-
-            // Trigger typing effect when Secret section is viewed
-            if (entry.target.contains(document.getElementById('typing-text'))) {
-              startTypingEffect();
-            }
+            effCtx.restore();
           }
         });
-      }, observerOptions);
 
-      reveals.forEach(el => revealObserver.observe(el));
-
-      /* Typing effect logic */
-      let typingStarted = false;
-      const targetText = "...and left thinking about one particular smile. 😊";
-      const typingTextEl = document.getElementById('typing-text');
-
-      function startTypingEffect() {
-        if (typingStarted) return;
-        typingStarted = true;
-        let charIndex = 0;
-
-        function typeNextChar() {
-          if (charIndex < targetText.length) {
-            typingTextEl.textContent += targetText.charAt(charIndex);
-            charIndex++;
-            const speed = Math.random() * 40 + 60; // Slightly organic speed
-            setTimeout(typeNextChar, speed);
-          } else {
-            // Typing finished, hide blinking cursor after 3 seconds
-            setTimeout(() => {
-              const cursor = document.getElementById('typing-cursor');
-              if (cursor) cursor.style.display = 'none';
-            }, 3000);
-          }
-        }
-        setTimeout(typeNextChar, 500);
+        if (active) requestAnimationFrame(animateConfetti);
       }
 
-      /* ==========================================================================
-         5. INTERACTIVE HEART & CONFETTI/HEARTS BURST
-         ========================================================================== */
-      const tapHeart = document.getElementById('tap-heart');
-      const cuteResponse = document.getElementById('cute-response-text');
-      let heartTapped = false;
-
-      tapHeart.addEventListener('click', (e) => {
-        // Heart pulse animation
-        tapHeart.style.transform = 'scale(1.35)';
-        setTimeout(() => {
-          tapHeart.style.transform = 'scale(1)';
-        }, 300);
-
-        // Show cute text
-        cuteResponse.classList.add('active');
-
-        // Trigger confetti/hearts burst at click position
-        const rect = tapHeart.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        
-        spawnHeartsBurst(centerX, centerY);
-        playSoftChime(880, 'sine'); // A5 high soft chime
-
-        if (!heartTapped) {
-          heartTapped = true;
-        }
-      });
-
-      function spawnHeartsBurst(x, y) {
-        const heartIcons = ['❤️', '✨', '🌸', '💖', '💕', '🌷'];
-        for (let i = 0; i < 22; i++) {
+      function spawnHeartsBurst(x, y, count = 12) {
+        const heartIcons = ['❤️', '✨', '🌸', '💗', '💕'];
+        for (let i = 0; i < count; i++) {
           const el = document.createElement('div');
           el.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
           el.style.position = 'fixed';
           el.style.left = `${x}px`;
           el.style.top = `${y}px`;
-          el.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+          el.style.fontSize = `${Math.random() * 1.4 + 1}rem`;
           el.style.pointerEvents = 'none';
           el.style.zIndex = '150';
-          el.style.transition = 'all 1.2s cubic-bezier(0.1, 0.8, 0.3, 1)';
+          el.style.transition = 'all 1.1s cubic-bezier(0.1, 0.8, 0.3, 1)';
           document.body.appendChild(el);
 
           const angle = Math.random() * Math.PI * 2;
-          const distance = Math.random() * 160 + 60;
-          const targetX = x + Math.cos(angle) * distance;
-          const targetY = y + Math.sin(angle) * distance - 40;
+          const dist = Math.random() * 140 + 40;
+          const targetX = x + Math.cos(angle) * dist;
+          const targetY = y + Math.sin(angle) * dist - 30;
 
           requestAnimationFrame(() => {
             el.style.transform = `translate(${targetX - x}px, ${targetY - y}px) scale(0.3) rotate(${Math.random() * 360}deg)`;
             el.style.opacity = '0';
           });
 
-          setTimeout(() => {
-            el.remove();
-          }, 1200);
+          setTimeout(() => el.remove(), 1100);
         }
       }
 
-      /* Hero CSS heart click surprise */
-      document.getElementById('hero-heart-trigger').addEventListener('click', (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnHeartsBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        playSoftChime(587.33, 'triangle');
-      });
-
       /* ==========================================================================
-         6. FINAL MODAL & CLOSING ACTION
-         ========================================================================== */
-      const btnCloseSecret = document.getElementById('btn-close-secret');
-      const finalModal = document.getElementById('final-modal');
-      const btnRestart = document.getElementById('btn-restart');
-
-      btnCloseSecret.addEventListener('click', () => {
-        finalModal.classList.add('active');
-        playSoftChime(523.25, 'sine');
-      });
-
-      btnRestart.addEventListener('click', () => {
-        finalModal.classList.remove('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      /* ==========================================================================
-         7. OPTIONAL AMBIENT SOUND SYNTHESIZER (WEB AUDIO API)
+         10. AUDIO SYNTHESIZER
          ========================================================================== */
       let audioCtx = null;
       let soundEnabled = false;
@@ -1263,14 +1637,14 @@
         if (soundEnabled) {
           soundWave.style.display = 'block';
           soundOffLines.forEach(l => l.style.display = 'none');
-          playSoftChime(659.25, 'sine');
+          playChime(659.25, 'sine');
         } else {
           soundWave.style.display = 'none';
           soundOffLines.forEach(l => l.style.display = 'block');
         }
       });
 
-      function playSoftChime(freq = 523.25, type = 'sine') {
+      function playChime(freq = 523.25, type = 'sine') {
         if (!soundEnabled || !audioCtx) return;
         try {
           const osc = audioCtx.createOscillator();
@@ -1288,7 +1662,7 @@
           osc.start();
           osc.stop(audioCtx.currentTime + 1.2);
         } catch (err) {
-          // Ignore audio errors gracefully
+          // Ignore audio errors
         }
       }
 
