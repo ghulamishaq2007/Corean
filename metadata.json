@@ -1,0 +1,6 @@
+{
+  "name": "A Special Little Surprise",
+  "description": "A beautiful, classy, and romantic personal surprise microsite with interactive moments and elegant animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
